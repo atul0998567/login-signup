@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Signup</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form {
+      display: none;
+    }
+
+    .form.active {
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .switch {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .switch button {
+      width: auto;
+      background: transparent;
+      color: #2563eb;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      color: red;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form class="form active" id="signupForm">
+      <h2>Signup</h2>
+      <input type="text" placeholder="Name" />
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button type="submit">Signup</button>
+      <div class="message"></div>
+      <p class="switch">Already have an account? <button type="button" id="showLogin">Login</button></p>
+    </form>
+
+    <form class="form" id="loginForm">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button type="submit">Login</button>
+      <div class="message"></div>
+      <p class="switch">Don't have an account? <button type="button" id="showSignup">Signup</button></p>
+    </form>
+  </div>
+
+  <script>
+    const signupForm = document.querySelector("#signupForm");
+    const loginForm = document.querySelector("#loginForm");
+    const showLogin = document.querySelector("#showLogin");
+    const showSignup = document.querySelector("#showSignup");
+
+    function getSignupInputs() {
+      return signupForm.querySelectorAll("input");
+    }
+
+    function getLoginInputs() {
+      return loginForm.querySelectorAll("input");
+    }
+
+    showLogin.addEventListener("click", () => {
+      signupForm.classList.remove("active");
+      loginForm.classList.add("active");
+      signupForm.querySelector(".message").textContent = "";
+      loginForm.querySelector(".message").textContent = "";
+    });
+
+    showSignup.addEventListener("click", () => {
+      loginForm.classList.remove("active");
+      signupForm.classList.add("active");
+      signupForm.querySelector(".message").textContent = "";
+      loginForm.querySelector(".message").textContent = "";
+    });
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const [nameInput, emailInput, passwordInput] = getSignupInputs();
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      const message = signupForm.querySelector(".message");
+
+      if (!name || !email || !password) {
+        message.textContent = "Please fill all signup fields.";
+        return;
+      }
+
+      const existingUser = JSON.parse(localStorage.getItem("user"));
+
+      if (existingUser && existingUser.email === email) {
+        message.textContent = "This email is already registered.";
+        return;
+      }
+
+      const user = { name, email, password };
+      localStorage.setItem("user", JSON.stringify(user));
+
+      alert("Signup successful");
+      signupForm.reset();
+      message.textContent = "";
+      signupForm.classList.remove("active");
+      loginForm.classList.add("active");
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const [emailInput, passwordInput] = getLoginInputs();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+      const message = loginForm.querySelector(".message");
+
+      if (!email || !password) {
+        message.textContent = "Please fill all login fields.";
+        return;
+      }
+
+      const savedUser = JSON.parse(localStorage.getItem("user"));
+
+      if (
+        savedUser &&
+        savedUser.email === email &&
+        savedUser.password === password
+      ) {
+        alert("Login successful");
+        loginForm.reset();
+        message.textContent = "";
+      } else {
+        alert("login failed");
+      }
+    });
+  </script>
+</body>
+</html>
