@@ -1,359 +1,875 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login Signup</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
+<title>Amazon Clone</title>
 
-    .container {
-      width: 100%;
-      max-width: 400px;
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
 
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+<style>
 
-    .form {
-      display: none;
-    }
+*{
+box-sizing:border-box;
+font-family:Arial;
+}
 
-    .form.active {
-      display: block;
-    }
 
-    input {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      outline: none;
-    }
+body{
 
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: white;
-      cursor: pointer;
-      font-size: 16px;
-    }
+margin:0;
+background:#f4f7fb;
 
-    button:hover {
-      background: #1d4ed8;
-    }
+}
 
-    .switch {
-      margin-top: 14px;
-      text-align: center;
-    }
 
-    .switch button {
-      width: auto;
-      background: transparent;
-      color: #2563eb;
-      padding: 0;
-      margin: 0;
-      font-size: 14px;
-    }
+.container{
 
-    .message {
-      margin-top: 10px;
-      text-align: center;
-      color: red;
-      min-height: 20px;
-    }
+max-width:400px;
+margin:80px auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 10px 30px #ccc;
 
-  </style>
+}
+
+
+
+h2{
+
+text-align:center;
+
+}
+
+
+
+input{
+
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+
+}
+
+
+
+button{
+
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+
+}
+
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+
+
+.form{
+
+display:none;
+
+}
+
+
+.form.active{
+
+display:block;
+
+}
+
+
+.message{
+
+color:red;
+text-align:center;
+
+}
+
+
+
+.nav{
+
+background:#2563eb;
+color:white;
+padding:15px;
+
+display:flex;
+justify-content:space-between;
+
+}
+
+
+
+.nav button{
+
+width:auto;
+background:white;
+color:#2563eb;
+
+}
+
+
+
+.products{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+
+}
+
+
+
+.card{
+
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+
+.card img{
+
+width:100%;
+height:150px;
+object-fit:contain;
+
+}
+
+
+
+.cart{
+
+padding:20px;
+
+}
+
+
+
+.cart-item{
+
+background:white;
+padding:15px;
+margin:10px;
+border-radius:10px;
+
+}
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+</style>
+
+
 </head>
+
 
 
 <body>
 
 
-<div class="container">
+
+<!-- LOGIN SIGNUP -->
 
 
-  <!-- Signup Form -->
-  <form class="form active" id="signupForm">
-
-    <h2>Signup</h2>
-
-    <input type="text" placeholder="Name" />
-
-    <input type="email" placeholder="Email" />
-
-    <input type="password" placeholder="Password" />
-
-    <button type="submit">
-      Signup
-    </button>
-
-
-    <div class="message"></div>
-
-
-    <p class="switch">
-      Already have an account?
-      <button type="button" id="showLogin">
-        Login
-      </button>
-    </p>
-
-  </form>
+<div id="auth" class="container">
 
 
 
-  <!-- Login Form -->
-
-  <form class="form" id="loginForm">
-
-    <h2>Login</h2>
+<form id="signupForm" class="form active">
 
 
-    <input type="email" placeholder="Email" />
-
-    <input type="password" placeholder="Password" />
+<h2>Signup</h2>
 
 
-    <button type="submit">
-      Login
-    </button>
+<input id="sname" placeholder="Name">
 
 
-    <div class="message"></div>
+<input id="semail" placeholder="Email">
 
 
-    <p class="switch">
-      Don't have an account?
-      <button type="button" id="showSignup">
-        Signup
-      </button>
-    </p>
+<input id="spassword" type="password" placeholder="Password">
 
 
-  </form>
+<button>
+Signup
+</button>
+
+
+<div class="message"></div>
+
+
+<p>
+Already have account?
+
+<button type="button" id="showLogin">
+Login
+</button>
+
+</p>
+
+
+</form>
+
+
+
+
+
+<form id="loginForm" class="form">
+
+
+<h2>Login</h2>
+
+
+<input id="lemail" placeholder="Email">
+
+
+<input id="lpassword" type="password" placeholder="Password">
+
+
+<button>
+Login
+</button>
+
+
+<div class="message"></div>
+
+
+<p>
+New user?
+
+<button type="button" id="showSignup">
+Signup
+</button>
+
+</p>
+
+
+</form>
 
 
 </div>
 
 
 
+
+
+
+
+<!-- SHOP PAGE -->
+
+
+<div id="shop" class="hidden">
+
+
+<div class="nav">
+
+<h2>
+Amazon Clone
+</h2>
+
+
+<div>
+
+<button onclick="showCart()">
+Cart
+</button>
+
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<div id="products" class="products"></div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- CART PAGE -->
+
+
+<div id="cartPage" class="hidden">
+
+
+<div class="nav">
+
+<h2>
+Cart
+</h2>
+
+
+<button onclick="showShop()">
+Back
+</button>
+
+
+</div>
+
+
+<div class="cart" id="cartItems"></div>
+
+
+<h2 id="total"></h2>
+
+
+<button onclick="checkout()">
+Checkout
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- CHECKOUT -->
+
+
+<div id="checkoutPage" class="hidden container">
+
+
+<h2>
+Checkout
+</h2>
+
+
+<input placeholder="Delivery Address">
+
+
+<select>
+
+<option>
+Cash On Delivery
+</option>
+
+<option>
+UPI
+</option>
+
+<option>
+Card
+</option>
+
+
+</select>
+
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
 <script>
 
 
-const signupForm = document.querySelector("#signupForm");
-const loginForm = document.querySelector("#loginForm");
-
-const showLogin = document.querySelector("#showLogin");
-const showSignup = document.querySelector("#showSignup");
+// PRODUCTS
 
 
+const products=[
 
-// Switching forms
 
-showLogin.addEventListener("click",()=>{
+{
+id:1,
+name:"iPhone 15",
+price:70000,
+image:"https://via.placeholder.com/200"
+},
 
-  signupForm.classList.remove("active");
-  loginForm.classList.add("active");
 
-  signupForm.querySelector(".message").textContent="";
-  loginForm.querySelector(".message").textContent="";
+{
+id:2,
+name:"Laptop",
+price:55000,
+image:"https://via.placeholder.com/200"
+},
+
+
+{
+id:3,
+name:"Headphones",
+price:3000,
+image:"https://via.placeholder.com/200"
+},
+
+
+{
+id:4,
+name:"Smart Watch",
+price:5000,
+image:"https://via.placeholder.com/200"
+}
+
+
+];
+
+
+
+
+
+
+
+// FORM SWITCH
+
+
+showLogin.onclick=()=>{
+
+signupForm.classList.remove("active");
+loginForm.classList.add("active");
+
+}
+
+
+
+showSignup.onclick=()=>{
+
+loginForm.classList.remove("active");
+signupForm.classList.add("active");
+
+}
+
+
+
+
+
+
+
+
+
+// SIGNUP
+
+
+signupForm.onsubmit=(e)=>{
+
+
+e.preventDefault();
+
+
+
+let users=
+JSON.parse(localStorage.getItem("users"))||[];
+
+
+
+
+let user={
+
+name:sname.value,
+email:semail.value,
+password:spassword.value
+
+};
+
+
+
+
+if(users.find(u=>u.email==user.email)){
+
+alert("User already exists");
+return;
+
+}
+
+
+
+users.push(user);
+
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+
+
+alert("Signup successful");
+
+
+
+signupForm.reset();
+
+
+loginForm.classList.add("active");
+signupForm.classList.remove("active");
+
+
+}
+
+
+
+
+
+
+
+
+// LOGIN
+
+
+loginForm.onsubmit=(e)=>{
+
+
+e.preventDefault();
+
+
+
+let users=
+JSON.parse(localStorage.getItem("users"))||[];
+
+
+
+
+let user=users.find(
+
+u=>u.email==lemail.value &&
+u.password==lpassword.value
+
+);
+
+
+
+if(user){
+
+
+localStorage.setItem(
+"loggedUser",
+JSON.stringify(user)
+);
+
+
+auth.classList.add("hidden");
+
+shop.classList.remove("hidden");
+
+
+displayProducts();
+
+
+}
+
+else{
+
+alert("Invalid Login");
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+// DISPLAY PRODUCTS
+
+
+function displayProducts(){
+
+
+products.forEach(p=>{
+
+
+document.getElementById("products").innerHTML+=`
+
+
+<div class="card">
+
+
+<img src="${p.image}">
+
+
+<h3>${p.name}</h3>
+
+
+<h3>
+₹${p.price}
+</h3>
+
+
+<button onclick="addCart(${p.id})">
+
+Add To Cart
+
+</button>
+
+
+</div>
+
+
+`;
+
 
 });
 
 
-showSignup.addEventListener("click",()=>{
+}
 
-  loginForm.classList.remove("active");
-  signupForm.classList.add("active");
 
-  signupForm.querySelector(".message").textContent="";
-  loginForm.querySelector(".message").textContent="";
+
+
+
+
+
+
+// CART
+
+
+function addCart(id){
+
+
+let cart=
+JSON.parse(localStorage.getItem("cart"))||[];
+
+
+
+let item=products.find(p=>p.id==id);
+
+
+
+cart.push(item);
+
+
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+
+
+alert("Added to cart");
+
+
+}
+
+
+
+
+
+
+
+
+
+function showCart(){
+
+
+shop.classList.add("hidden");
+
+cartPage.classList.remove("hidden");
+
+
+let cart=
+JSON.parse(localStorage.getItem("cart"))||[];
+
+
+cartItems.innerHTML="";
+
+
+let sum=0;
+
+
+
+cart.forEach((item,index)=>{
+
+
+sum+=item.price;
+
+
+cartItems.innerHTML+=`
+
+
+<div class="cart-item">
+
+
+<h3>${item.name}</h3>
+
+<p>
+₹${item.price}
+</p>
+
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+
+</div>
+
+
+`;
+
 
 });
 
 
+total.innerHTML="Total : ₹"+sum;
 
 
-// Signup
 
-signupForm.addEventListener("submit",(e)=>{
+}
 
-  e.preventDefault();
 
 
-  const inputs = signupForm.querySelectorAll("input");
 
 
-  const name = inputs[0].value.trim();
-  const email = inputs[1].value.trim();
-  const password = inputs[2].value.trim();
 
 
-  const message = signupForm.querySelector(".message");
 
 
+function removeItem(index){
 
-  if(!name || !email || !password){
 
-    message.textContent="Please fill all signup fields.";
-    return;
+let cart=
+JSON.parse(localStorage.getItem("cart"));
 
-  }
 
+cart.splice(index,1);
 
 
-  // Get existing users
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
 
-  let users = JSON.parse(localStorage.getItem("users")) || [];
 
+showCart();
 
 
-  // Check duplicate email
+}
 
-  const existingUser = users.find(
-    user => user.email === email
-  );
 
 
 
-  if(existingUser){
 
-    message.textContent="This email is already registered.";
-    return;
 
-  }
 
+function showShop(){
 
 
-  // Create new user
+cartPage.classList.add("hidden");
 
-  const user = {
+shop.classList.remove("hidden");
 
-    name:name,
-    email:email,
-    password:password
 
-  };
+}
 
 
 
-  users.push(user);
 
 
 
-  localStorage.setItem(
-    "users",
-    JSON.stringify(users)
-  );
 
 
+function checkout(){
 
-  alert("Signup successful");
 
+cartPage.classList.add("hidden");
 
-  signupForm.reset();
+checkoutPage.classList.remove("hidden");
 
 
-  signupForm.classList.remove("active");
-  loginForm.classList.add("active");
+}
 
 
-});
 
 
 
 
 
-// Login
 
+function placeOrder(){
 
-loginForm.addEventListener("submit",(e)=>{
 
+localStorage.removeItem("cart");
 
-  e.preventDefault();
 
+alert("Order placed successfully 🎉");
 
 
-  const inputs = loginForm.querySelectorAll("input");
+checkoutPage.classList.add("hidden");
 
+shop.classList.remove("hidden");
 
-  const email = inputs[0].value.trim();
 
-  const password = inputs[1].value.trim();
+}
 
 
 
-  const message = loginForm.querySelector(".message");
 
 
 
-  if(!email || !password){
 
-    message.textContent="Please fill all login fields.";
-    return;
+function logout(){
 
-  }
 
+localStorage.removeItem("loggedUser");
 
 
-  let users = JSON.parse(
-    localStorage.getItem("users")
-  ) || [];
+location.reload();
 
 
+}
 
-  const user = users.find(
-    user =>
-    user.email === email &&
-    user.password === password
-  );
-
-
-
-  if(user){
-
-    alert("Login successful");
-
-    loginForm.reset();
-
-    message.textContent="";
-
-  }
-
-  else{
-
-    message.textContent="Invalid email or password.";
-
-  }
-
-
-});
 
 
 
@@ -361,4 +877,5 @@ loginForm.addEventListener("submit",(e)=>{
 
 
 </body>
+
 </html>
